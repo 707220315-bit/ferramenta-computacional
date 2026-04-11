@@ -8,13 +8,25 @@ import base64
 from PIL import Image
 from io import BytesIO
 
-# 🔥 ESCONDER BARRA DO STREAMLIT
 st.markdown("""
-    <style>
-    header {visibility: hidden;}
-    footer {visibility: hidden;}
-    .stDeployButton {display:none;}
-    </style>
+<style>
+/* Esconder header inteiro */
+header {visibility: hidden;}
+
+/* Esconder toolbar (menu + perfil) */
+div[data-testid="stToolbar"] {display: none !important;}
+
+/* Esconder botão deploy */
+button[kind="header"] {display: none !important;}
+
+/* Esconder rodapé */
+footer {visibility: hidden;}
+
+/* Remove espaço vazio do topo */
+.block-container {
+    padding-top: 0rem !important;
+}
+</style>
 """, unsafe_allow_html=True)
 
 # Função para codificar a imagem .jpg para base64
