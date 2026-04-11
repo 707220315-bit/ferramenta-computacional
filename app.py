@@ -8,6 +8,15 @@ import base64
 from PIL import Image
 from io import BytesIO
 
+# 🔥 ESCONDER BARRA DO STREAMLIT
+st.markdown("""
+    <style>
+    header {visibility: hidden;}
+    footer {visibility: hidden;}
+    .stDeployButton {display:none;}
+    </style>
+""", unsafe_allow_html=True)
+
 # Função para codificar a imagem .jpg para base64
 def set_background(jpg_file):
     with open(jpg_file, "rb") as image_file:
